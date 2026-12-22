@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شكون فينا؟</title>
+<meta name="claude:search" content="لعبة جماعية بالدارجة الجزائرية على هاتف واحد، تشبه «من هو المحتال». يأخذ كل لاعب الهاتف ليرى كلمته، ثم يصوّت الجميع على المحتال.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#006233"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#f3f7f4;--card:#fff;--ink:#10261c;--green:#006233;--red:#d21034;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1f16;--card:#153024;--ink:#eef6f1;--green:#1c8a55}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1f16;--card:#153024;--ink:#eef6f1;--green:#1c8a55}
+*{box-sizing:inherit;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.7 Cairo,Tahoma,sans-serif;text-align:center}
+.zellij{height:18px;background:conic-gradient(var(--green) 25%,#fff 0 50%,var(--red) 0 75%,#fff 0) 0 0/18px 18px}
+main{max-width:430px;margin:auto;padding:24px 18px}
+h1{font:400 3.2rem/1.3 Lalezar,Cairo,sans-serif;color:var(--green)}
+h2{font:400 2.1rem/1.5 Lalezar,Cairo,sans-serif;margin:12px 0}
+.box{background:var(--card);border:3px solid var(--green);border-radius:120px 120px 14px 14px;padding:48px 18px 24px;margin:18px 0}
+button{font:800 1.05rem Cairo,Tahoma,sans-serif;width:100%;padding:13px;margin-top:10px;border:2px solid var(--green);border-radius:12px;background:var(--green);color:#fff;cursor:pointer}
+button.alt{background:var(--card);color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center}.row button{width:64px;margin:0}.row b{flex:1;font-size:1.5rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.red{color:var(--red)}
+.rules{list-style:none;counter-reset:r;text-align:start}.rules li{counter-increment:r;display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--green);border-radius:18px;padding:12px;margin:10px 0}.rules li::before{content:counter(r);flex:none;width:36px;height:36px;line-height:36px;text-align:center;border-radius:10px;background:var(--red);color:#fff;font-weight:800}
+input{font:800 1.05rem Cairo,Tahoma,sans-serif;width:100%;padding:12px;margin-top:10px;border:2px solid var(--green);border-radius:12px;background:var(--card);color:var(--ink);text-align:center}
+section{background:var(--card);border-radius:18px;padding:14px;margin:14px 0;box-shadow:0 4px 14px #0002}
+label{display:flex;gap:8px;align-items:center;margin-top:10px}label input{margin:0}label span{flex:none;width:46px;height:46px;border-radius:12px;font-size:1.5rem}
+.bar{position:sticky;bottom:env(safe-area-inset-bottom,0px);background:var(--bg);padding-bottom:8px}
+.top{display:flex;gap:12px;align-items:center}progress{flex:1;accent-color:var(--green)}
+.flip{height:380px;margin:18px 0;perspective:900px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.in{position:relative;height:100%;transition:transform .45s;transform-style:preserve-3d}.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:28px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-image:repeating-linear-gradient(45deg,#fff1 0 2px,transparent 2px 22px)}
+.back{transform:rotateY(180deg)}.face i{font-style:normal;font-size:3.5rem}.face strong{font:400 2.3rem/1.6 Lalezar,Cairo,sans-serif;background:#fff;color:#111;border-radius:18px;padding:8px 22px}
+@media(prefers-reduced-motion:reduce){.in{transition:none}}
+button:disabled{opacity:.55;cursor:default}
+</style>
+</head>
+<body>
+<div class="zellij"></div>
+<main id="app"></main>
+<script>
+const W={"الماكلة":["شخشوخة","رشتة","بوراك","قلب اللوز","غرايف","شوربة فريك","كسكسي","محاجب","زلابية","قرنطيطة","البقلاوة","المقروط","الطمينة","البغرير","المسمن","الحريرة","شطيطحة","طاجين الحلو","الكسرة","حمود بوعلام"],
+"البلايص":["مقام الشهيد","قسنطينة","سانتا كروز","الطاسيلي","القصبة","تيمقاد","غرداية","وهران","جرجرة","تلمسان","عنابة","بجاية","تيبازة","جميلة","قلعة بني حماد","تيكجدة","تاغيت","جانت","البريد المركزي","حديقة الحامة"],
+"الحياة اليومية":["قهوة","طاكسي","حمّام","السوق","العرس","لاشان (الصف)","الحانوت","الجيران","العيد","الماتش","الكار","التراموي","البوسطة","المارشي","الدخلة المدرسية","رمضان","البحر","الدومينو","الفليكسي","قطعة الضو"],
+"اللبسة والدار":["برنوس","كاراكو","قشابية","حايك","السينية","المهراس","الكسكاس","البوقالة","الحنة","الزربية","الشدة التلمسانية","القفطان","البلوزة الوهرانية","الشاش","البلغة","الخلخال","القصعة","المايدة","الطابونة","القربة"],
+"الميكانيك":["الموتور","الباطرية","الفرانات","الشكمان","الرادياتور","الأمبرياج","البوجيات","الكريك","الرويضة","الفيلتر","الكاربيراتور","الديمارور","الألترناتور","الكوروا","البيسطون","الفيدونج","الأمورتيسور","الباراشوك","الفولون","السكانير"]};
+const GAGES=["دير 20 بومب 💪","امشي كيما البطة دورة كاملة في البيت 🦆","دير 15 سكوات وانت تعدّ بالمقلوب","قلّد بياع في السوق 30 ثانية","قلّد معلّق ماتش كي يتماركا الڤول ⚽","احكي نكتة بلا ما تضحك","غنّي «أنا محتال مسكين» بلحن من راسك 🎤","ارقص 30 ثانية بلا موسيقى 💃","قلّد السردوك كي يفيق الصباح 🐓","اهدر كيما روبو حتى للطرح الجاي 🤖","قلّد ميكانيسيان يشرح بلّي البانة غالية 🔧","وقف على رجل وحدة 30 ثانية وعينيك مغلوقين","قول «قط أسود وقط أزرق» 5 مرات بالزربة","قدّم النشرة الجوية كيما في التلفزيون 📺","مثّل حيوان بلا صوت حتى يعرفوه","امدح كل واحد في القعدة بجملة 🌹","قلّد عجوزة تتقضى في المارشي 👵","جيب كاس ما لكل واحد وانت تقول «حاضر يا معلم»","دير وجه مضحك وخليه 20 ثانية 🤪","أعلن بصوت عالي: «حصلت كي الفار في المصيدة» 🐭"];
+let names=[],n=4,cat="الماكلة",word,imp,i,starter;
+const app=document.getElementById("app"),rnd=a=>a[Math.random()*a.length|0],mix=a=>a.sort(()=>Math.random()-.5);
+function show(html,acts){clearInterval(tm);app.innerHTML=html;app.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>acts(k,b));scrollTo(0,0)}
+const nm=k=>names[k]||`اللاعب ${k+1}`;
+let mins=0,tm;
+const AV=["🦊","🐪","🦁","🐸","🐙","🦉","🐐","🐝","🦔","🐢"],ICON=["🍲","🕌","☕","🧕","🔧"],COL=["#6a2c91","#007c89","#c0392b","#1f7a4d","#b35c00","#2c4a9a","#a12568","#4d6b12","#5d4037","#37474f"];
+const FUN=["ما تبتسمش، راهم يقراو في وجهك 👀","خبّي التيليفون، جارك فضولي 🤫","دير روحك عادي… عادي بزاف 😎","اللي يغمز نحسبوه محتال 😉"];
+const MORE={"الماكلة": ["المثوم", "الدولمة", "البركوكس", "العيش", "التليتلي", "اللوبيا", "العدس", "الزفيطي", "المردود", "الملوخية", "البوزلوف", "العصبان", "المعقودة", "السفنج", "المبرجة", "الصامصة", "التشاراك", "الغريبية", "الرفيس", "اللبن", "الرايب", "التمر", "الكليلة", "الشاربات", "أتاي", "المطلوع", "الفريت", "الشوا", "الكبدة المشرملة", "الحميس"], "البلايص": ["الجزائر العاصمة", "سطيف", "باتنة", "بسكرة", "ورقلة", "بشار", "أدرار", "تمنراست", "البليدة", "مستغانم", "سكيكدة", "جيجل", "الشلف", "المسيلة", "الجلفة", "الأغواط", "وادي سوف", "تيزي وزو", "سعيدة", "معسكر", "سيدي بلعباس", "تيارت", "الشريعة", "الأهقار", "جامع الجزائر", "السيدة الإفريقية", "الصابلات", "حمام دباغ", "بوسعادة", "القالة"], "الحياة اليومية": ["الفطور", "السحور", "الطهارة", "الخطبة", "السبوع", "المولد", "يناير", "الكرا", "الشهرية", "البريدية", "البورتابل", "الكونيكسيون", "قرعة الڤاز", "الماء المقطوع", "الزحمة", "الباركينغ", "السونسور", "الجردة", "القيلولة", "القعدة", "المسلسل", "الجامع", "السبيطار", "الفارماسي", "الكوزينة", "البالكون", "السطح", "لاميري", "الكونجي", "الويكاند"], "اللبسة والدار": ["القندورة", "الجبة القبائلية", "الملحفة", "العجار", "الشاشية", "العمامة", "الفرقاني", "المقياس", "الرديف", "خيط الروح", "الكحل", "السواك", "المراية", "الجرّة", "البرّاد", "الطاس", "الغربال", "الرحى", "الكوكوط", "المطرح", "المخدّة", "الزاورة", "الهيدورة", "القنديل", "الكانون", "المنسج", "السدّاري", "المبخرة", "المرشّ", "القبقاب"], "الميكانيك": ["البلاكيت", "الديسك", "الكولاس", "البيال", "الفيلبروكان", "السوباب", "الأنجيكتور", "البومبة", "الفيزيبل", "الفار", "الكلينيوتون", "الكلاكسون", "الإيسويڤلاص", "البارابريز", "الريتروفيزور", "الكابو", "المالة", "البورتيار", "السانتير", "الكونتور", "بواط فيتاس", "الكاردون", "الطومبور", "الجوان", "الدوري", "الزيت", "الكلي", "الطورنوفيس", "الديباناج", "الرولمون"]};
+for(const k in MORE)W[k].push(...MORE[k]);
+const LOCKED={"🐪 الحيوانات": ["القط", "الكلب", "العود", "الحمار", "البغل", "البقرة", "العجل", "النعجة", "الكبش", "المعزة", "الجمل", "الفنك", "الذيب", "الثعلب", "الضبع", "الحلوف", "القنفود", "الفكرون", "الجرانة", "اللفعة", "العقرب", "الوزغة", "الفار", "القنينة", "الدجاجة", "السردوك", "الفلّوس", "البطة", "الحمامة", "المقنين", "الببغاء", "الخطّاف", "النسر", "البومة", "النحلة", "الذبانة", "الناموسة", "النملة", "الفرطوطو", "الرتيلة", "السردين", "القرنيط", "الحوت", "السبع", "النمر", "الفيل", "القرد", "الزرافة", "الغزال", "الدب"], "🧰 الخدمات": ["الخبّاز", "الجزّار", "الحفّاف", "الخيّاط", "البنّاي", "النجّار", "الحدّاد", "البلومبي", "التريسيان", "الدهّان", "السودور", "الطوليي", "الميكانيسيان", "الفلّاح", "الراعي", "الحوّات", "الطبيب", "الفرملي", "الفارماسيان", "طبيب السنان", "المعلّم", "الأستاذ", "المدير", "المحامي", "القاضي", "البوليسي", "الجدارمي", "العسكري", "البومبي", "الفاكتور", "الشيفور", "الطاكسيور", "الروسوفور", "الطيّار", "المضيفة", "القهواجي", "الطبّاخ", "السربور", "الخضّار", "مول الحانوت", "الصحافي", "المصوّر", "المهندس", "الكونطابل", "السكريتيرة", "العسّاس", "الزبّال", "الإمام", "المغنّي", "الممثل"], "⚽ الرياضة": ["البالون", "الستاد", "الڤول", "الڤارديان", "الدفونسور", "الأتاكون", "الكابيتان", "لونطرينور", "لاربيط", "الكارطة الحمراء", "الكارطة الصفراء", "البينالتي", "الكورنير", "الكوفرون", "الأوفسايد", "الماتش", "الديربي", "الكاس", "الميدالية", "الشامبيونة", "المنتخب", "الأنصار", "المدرّجات", "المايو", "الصبّاط", "الصفّارة", "الفيلي", "البانكة", "لونطرينمون", "السباحة", "الجري", "الجيدو", "الكاراتي", "الملاكمة", "الهوند", "الباسكي", "الفولي", "التنس", "البينغ بونغ", "البيسكلات", "الماراطون", "رفع الأثقال", "لاصال", "الشطرنج", "البيار", "الجمباز", "الفروسية", "سباق الجمال", "الغطس", "المصارعة"], "🎒 المدرسة": ["الكارطابل", "الستيلو", "الكرايو", "الڤومة", "التاي كرايون", "المقلمة", "المسطرة", "البركار", "الكرّاس", "الكتاب", "الطابلة", "السبّورة", "الطباشير", "المسّاحة", "الطابلية", "القسم", "الساحة", "الكونتينة", "المكتبة", "الجرس", "المعلمة", "المدير", "المراقب", "التلميذ", "الدرس", "الواجب", "الفرض", "الاختبار", "النقطة", "كشف النقاط", "النقيل", "الغياب", "الاستدعاء", "العقوبة", "الراحة", "العطلة", "الدخول المدرسي", "السانكيام", "البيام", "الباك", "الرياضيات", "الفيزيك", "العلوم", "التاريخ", "الجغرافيا", "الفرونسي", "الأنقلي", "الرسم", "الكالكولاتريس", "الخريطة"]};
+function setup(){const c=Object.keys(W);
+show(`<h2>حضّرو الطرح</h2><section><h3>👥 اللاعبين: ${n}</h3><div class="grid"><button class="alt" data-a="add">+ زيد</button><button class="alt" data-a="sub">− نقّص</button></div>${[...Array(n)].map((_,k)=>`<label><span style="background:${COL[k]}">${AV[k]}</span><input aria-label="اسم اللاعب ${k+1}" placeholder="اللاعب ${k+1}" maxlength="14" value="${names[k]||""}"></label>`).join("")}</section><section><h3>🗂️ الصنف</h3>${c.map((x,k)=>`<button class="${x==cat?"":"alt"}" data-a="${k}">${ICON[k]} ${x}<br><small>${W[x].length} كلمة</small></button>`).join("")}${Object.keys(LOCKED).map(x=>`<button class="alt" disabled>🔒 ${x} (قريباً)<br><small>${LOCKED[x].length} كلمة</small></button>`).join("")}</section><section><h3>⏱️ وقت النقاش</h3><button class="alt" data-a="time">${mins?mins+" دقايق":"بلا وقت، هدرو على راحتكم"}</button></section><div class="bar"><button data-a="go">▶ يلا نبداو</button></div><button class="alt" data-a="back">ارجع</button>`,(k,b)=>{const a=b.dataset.a,y=scrollY;app.querySelectorAll("input").forEach((e,j)=>names[j]=e.value.replace(/[<>&"]/g,"").trim());
+if(a=="go")return start();if(a=="back")return home();if(a=="add")n=Math.min(10,n+1);else if(a=="sub")n=Math.max(3,n-1);else if(a=="time")mins=mins==0?3:mins==3?5:0;else cat=c[a];setup();scrollTo(0,y)})}
+function start(){word=rnd(W[cat]);imp=Math.random()*n|0;i=0;starter=Math.random()*n|0;pass()}
+const R=["تلمّو من 3 حتى لـ10 صحاب، وتيليفون واحد يكفي.","كل واحد يشد التيليفون وحدو ويضغط مطوّل على البطاقة باش يشوف الكلمة بلا ما يوريها للآخرين.","كامل تشوفو نفس الكلمة، غير واحد يطلعلو: «راك أنت المحتال!».","اللعبة تختار شكون يبدا، وكل واحد في دورو يقول تلميح على الكلمة.","المحتال ما علابالوش بالكلمة، لازم يتمسكن ويدير روحو عارفها.","ديرو دورتين، ومن بعد تناقشو: شكون راه يخلّط؟","كل واحد يصوّت وحدو بالدور، واللي عندو أكثر أصوات هو المتهم. في التعادل يربح المحتال.","إذا حكمتو المحتال، عندو فرصة أخيرة: إذا عرف الكلمة يربح هو.","إذا غلطتو في التصويت، المحتال يربح."];
+function rules(){show(`<h2>كيفاش تلعبو؟</h2><ol class="rules">${R.map(t=>`<li>${t}</li>`).join("")}</ol><button>فهمت، يلا نلعبو</button>`,home)}
+let chance=true;
+function home(){show(`<div class="box"><h1>شكون فينا؟</h1><p>لعبة دزيرية للقعدات مع الصحاب</p></div><button style="font-size:1.6rem;background:var(--red);border-color:var(--red)">العب</button><button>كيفاش تلعبو؟</button><button class="alt">⚙️ الإعدادات</button>`,k=>[setup,rules,settings][k]())}
+function settings(){const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme=="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+show(`<h2>الإعدادات</h2><button class="alt">المظهر: ${dark?"ليلي 🌙":"نهاري ☀️"}</button><button class="alt">فرصة أخيرة للمحتال: ${chance?"إيه":"لا"}</button><button class="alt" disabled>❤️ تابعونا (قريباً)</button><button class="alt" disabled>💬 تواصلو معانا (قريباً)</button><button class="alt" disabled>🔗 شاركو اللعبة (قريباً)</button><button>ارجع</button>`,k=>{if(k==0){d.dataset.theme=dark?"light":"dark";settings()}else if(k==1){chance=!chance;settings()}else home()})}
+function pass(){const spy=i==imp;
+show(`<div class="top"><b>لاعب ${i+1} من ${n}</b><progress max="${n}" value="${i+1}"></progress></div><div class="flip" tabindex="0" role="button" aria-label="اضغط مطوّل باش تشوف"><div class="in"><div class="face" style="background-color:${COL[i]}"><i>${AV[i]}</i><h2>${nm(i)}</h2><i>👆</i><p>اضغط مطوّل باش تشوف</p></div><div class="face back" style="background-color:${spy?"#b00d28":COL[i]}">${spy?`<i>🥸</i><strong>راك أنت المحتال!</strong><p>الصنف: ${cat}<br>ألّف وما تحشمش</p>`:`<p>الكلمة هي</p><strong>${word}</strong><p>${ICON[Object.keys(W).indexOf(cat)]} ${cat}</p>`}</div></div></div><p>${rnd(FUN)}</p><button hidden data-a="next">${i+1<n?"اللاعب التالي ←":"يلا نهدرو 🗣️"}</button><button class="alt" data-a="quit">حبّس الطرح</button>`,(k,b)=>{if(b.dataset.a=="quit")return setup();++i<n?pass():talk()});
+const f=app.querySelector(".flip"),next=app.querySelector("[data-a=next]");let t;
+const down=()=>{clearTimeout(t);t=setTimeout(()=>{f.classList.add("on");next.hidden=false;navigator.vibrate&&navigator.vibrate(40)},350)},up=()=>{clearTimeout(t);f.classList.remove("on")};
+f.onpointerdown=down;f.onpointerup=f.onpointerleave=f.onpointercancel=f.onblur=up;f.onkeydown=e=>{if(!e.repeat&&(e.key==" "||e.key=="Enter")){e.preventDefault();down()}};f.onkeyup=up;f.oncontextmenu=e=>e.preventDefault()}
+function talk(){show(`<div class="box"><h2>${AV[starter]} ${nm(starter)} يبدا</h2><p>كل واحد يقول تلميح. ديرو دورتين ومن بعد تناقشو.</p><h2 id="clk"></h2></div><button>يلا نصوّتو 🗳️</button>`,vote);
+if(mins){let left=mins*60;const el=document.getElementById("clk"),tick=()=>{el.textContent=left?`${left/60|0}:${String(left%60).padStart(2,"0")}`:"خلاص الوقت! ⏰";if(left)left--;else clearInterval(tm)};tick();tm=setInterval(tick,1000)}}
+function vote(){const votes=Array(n).fill(0);let v=0;
+const turn=()=>show(`<div class="box"><i style="font-size:3rem;font-style:normal">${AV[v]}</i><h2>${nm(v)}</h2><p>شد التيليفون وحدك باش تصوّت</p><button>نصوّت</button></div>`,pick);
+const pick=()=>{const o=[...Array(n).keys()].filter(k=>k!=v);show(`<h2>${nm(v)}، شكون المحتال؟</h2>${o.map(k=>`<button class="alt">${AV[k]} ${nm(k)}</button>`).join("")}`,j=>{votes[o[j]]++;++v<n?turn():result()})};
+const result=()=>show(`<h2>خلاص التصويت 🥁</h2><p>حطّو التيليفون في الوسط</p><button>وريلنا النتيجة</button>`,()=>{const max=Math.max(...votes),top=votes.filter(c=>c==max).length;
+show(`<h2>النتيجة</h2><section>${votes.map((c,k)=>`<p>${AV[k]} ${nm(k)}: <b>${c}</b> 🗳️</p>`).join("")}</section><h2>${top>1?"تعادل! المحتال سلكها":"المتهم: "+nm(votes.indexOf(max))}</h2><button>كمّل</button>`,()=>{
+if(top==1&&votes[imp]==max)chance?guess():end(true,"المحتال طاح في يديكم");else end(false,`المحتال كان ${nm(imp)}`)})});
+turn()}
+function guess(){const o=mix([word,...mix(W[cat].filter(x=>x!=word)).slice(0,5)]);
+show(`<h2 class="red">حصلتوه!</h2><p>يا محتال، عندك فرصة أخيرة: واش هي الكلمة؟</p><div class="grid">${o.map(x=>`<button class="alt">${x}</button>`).join("")}</div>`,k=>o[k]==word?end(false,"المحتال عرف الكلمة وسلكها"):end(true,"المحتال طاح في يديكم"))}
+function end(ok,msg){show(`<div class="box"><h2 class="${ok?"":"red"}">${ok?"ربحتو!":"ربح المحتال!"}</h2><p>${msg}<br>الكلمة كانت: <b>${word}</b></p>${ok?`<p style="margin-top:12px">عقوبة المحتال: <b>${rnd(GAGES)}</b></p>`:""}</div><button>طرح جديد</button><button class="alt">بدلو اللاعبين</button>`,k=>k?setup():start())}
+home();
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
